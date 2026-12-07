@@ -1,0 +1,6 @@
+[submodule "openinform"]
+	path = openinform
+	url = https://github.com/open-inform/openinform.git
+[submodule "openinform-netbox"]
+	path = openinform-netbox
+	url = https://github.com/open-inform/openinform-netbox.git

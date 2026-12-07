@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Controller security report
+    url: https://github.com/open-inform/openinform/security/advisories/new
+    about: Report controller vulnerabilities privately.
+  - name: NetBox plugin security report
+    url: https://github.com/open-inform/openinform-netbox/security/advisories/new
+    about: Report plugin vulnerabilities privately.

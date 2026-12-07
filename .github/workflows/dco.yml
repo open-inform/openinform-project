@@ -1,0 +1,29 @@
+name: DCO
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check DCO sign-offs
+        shell: bash
+        run: |
+          failed=0
+          while read -r commit; do
+            if ! git log -1 --format=%B "$commit" | grep -Eq '^Signed-off-by: .+ <[^>]+>$'; then
+              echo "Missing DCO sign-off: $commit"
+              failed=1
+            fi
+          done < <(git rev-list --no-merges HEAD)
+          exit "$failed"

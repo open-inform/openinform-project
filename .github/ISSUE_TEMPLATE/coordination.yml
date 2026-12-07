@@ -1,0 +1,26 @@
+name: Cross-component coordination
+description: Propose a change that affects the controller, plugin, or component versions together.
+title: "[Coordination]: "
+labels: [needs-triage]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: Change and owning components
+      description: Name each affected repository and the contract or version relationship involved.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: List the checks required in each component and any disposable integration environment.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Information check
+      options:
+        - label: This request contains no credentials or private information.
+          required: true
