@@ -1,0 +1,8 @@
+venue,permission_checked,permission_status,post_url,published_at,demo_views,completed_evaluations,installation_reports,device_reports,documentation_fixes,repeat_contributors,next_action
+NetDev Slack NetBox channel,no,not requested,,,,,,,,,Ask moderators for the appropriate channel
+NetBox GitHub Discussions,no,not requested,,,,,,,,,Ask whether a release announcement is appropriate
+r/selfhosted current New Project Megathread,no,not requested,,,,,,,,,Find the current thread and recheck rules
+Project blog and LinkedIn,yes,project-owned channels,,,,,,,,,Publish after landing pages and demo
+r/Ubiquiti,no,not requested,,,,,,,,,Request moderator approval
+Show HN,yes,official guidelines reviewed,,,,,,,,,Wait for several external installation reports
+Mastodon,no,instance not selected,,,,,,,,,Select a suitable instance and review its rules

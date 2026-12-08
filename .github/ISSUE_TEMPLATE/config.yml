@@ -1,8 +1,17 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Device compatibility reports
+    url: https://github.com/open-inform/openinform-project/discussions/categories/device-reports
+    about: Use the Device reports category after reading the fixture privacy workflow. Never attach raw captures or credentials.
+  - name: Controller documentation and source
+    url: https://github.com/open-inform/openinform
+    about: Controller implementation issues belong in the owning component repository.
+  - name: NetBox plugin documentation and source
+    url: https://github.com/open-inform/openinform-netbox
+    about: Plugin implementation issues belong in the owning component repository.
   - name: Controller security report
     url: https://github.com/open-inform/openinform/security/advisories/new
-    about: Report controller vulnerabilities privately.
+    about: Report controller vulnerabilities privately, not in a public issue or discussion.
   - name: NetBox plugin security report
     url: https://github.com/open-inform/openinform-netbox/security/advisories/new
-    about: Report plugin vulnerabilities privately.
+    about: Report plugin vulnerabilities privately, not in a public issue or discussion.

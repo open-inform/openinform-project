@@ -1,0 +1,65 @@
+name: Installation report
+description: Report the result of evaluating a published OpenInform package in an isolated environment.
+title: "[Installation]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for installation and quick-start feedback, not suspected vulnerabilities.
+        Remove credentials, device authkeys, wireless passphrases, customer details, private addresses, and raw captures.
+  - type: input
+    id: version
+    attributes:
+      label: OpenInform version
+      description: For example, v0.1.0. Include the package or commit used.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating environment
+      description: Distribution and version, CPU architecture, and NetBox version when applicable.
+    validations:
+      required: true
+  - type: dropdown
+    id: evaluation
+    attributes:
+      label: Evaluation type
+      options:
+        - DeviceSim only
+        - Spare physical device on an isolated network
+        - Disposable NetBox installation
+        - Package installation only
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Which documented step or behavior did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result
+      description: Include the exact non-secret error or the successful checks you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: List the steps and documentation section. Redact all credentials and private addresses.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and test scope
+      options:
+        - label: I removed credentials, device keys, private addresses, customer data, and raw captures.
+          required: true
+        - label: I used an isolated evaluation environment, not a production system.
+          required: true

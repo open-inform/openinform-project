@@ -1,0 +1,60 @@
+title: "[Device]: <model and firmware>"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Test only spare hardware on an isolated network with a documented recovery path.
+        Never include credentials, device authkeys, wireless passphrases, private addresses, customer details, raw captures, or private remap tables.
+        A DeviceSim result is not a physical-device compatibility result.
+  - type: input
+    id: model
+    attributes:
+      label: Exact model and hardware revision
+      description: Include the reported model and model_display strings when known.
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Exact firmware version
+    validations:
+      required: true
+  - type: input
+    id: openinform
+    attributes:
+      label: OpenInform version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Evidence source
+      options:
+        - Physical device on an isolated test network
+        - Synthetic DeviceSim run
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed behavior
+      description: Separate adoption, provisioning, acknowledgement, runtime behavior, and firmware upgrade results. State which stages were not tested.
+    validations:
+      required: true
+  - type: textarea
+    id: recovery
+    attributes:
+      label: Test and recovery setup
+      description: Describe the isolated network, known-good controller, and recovery path without private identifiers.
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Review
+      options:
+        - label: I removed all secrets and private identifiers and did not attach raw captures.
+          required: true
+        - label: I understand that one result does not establish support for other models or firmware.
+          required: true

@@ -1,53 +1,89 @@
-# OpenInform Project
+# OpenInform
 
-OpenInform is a self-hosted controller for network switches and wireless
-access points. It implements the device-facing UniFi protocol so compatible
-Ubiquiti hardware can be discovered, adopted, configured, monitored, and
-upgraded without relying on a separate vendor controller.
+**Independent, self-hosted switch and wireless control, with optional NetBox inventory.**
+
+OpenInform implements the device-facing UniFi protocol so compatible Ubiquiti
+switches and access points can be discovered, adopted, configured, monitored,
+and upgraded without relying on a separate vendor controller.
+
+**Version 0.1.1 is a coordinated patch release.** It combines controller
+0.1.0 with NetBox Plugin 0.1.1. This remains an initial technical release, not
+a claim of feature parity with the official UniFi controller. Evaluate your
+exact model and firmware on spare hardware before considering any production use.
+
+[Evaluation quick start](docs/quick-start.md) |
+[Coordinated v0.1.1 release](https://github.com/open-inform/openinform-project/releases/tag/v0.1.1) |
+[Controller source](https://github.com/open-inform/openinform) |
+[NetBox plugin](https://github.com/open-inform/openinform-netbox) |
+[Launch kit](docs/launch/README.md)
+
+![OpenInform dashboard showing a synthetic DeviceSim USW-Aggregation in the Adopted state](docs/assets/controller-dashboard.png)
+
+## See it run
+
+The 75-second demonstration shows the controller, DeviceSim's synthetic
+USW-Aggregation, and a read-only inventory snapshot in disposable NetBox 4.7.
+It does not show physical-hardware acceptance of a configuration.
+
+[Watch the demonstration](docs/assets/openinform-demo.mp4) |
+[Read the demo transcript](docs/launch/demo-script.md)
+
+## What is included
+
+- **OpenInform controller:** C#/.NET device protocol, adoption,
+  configuration provisioning, firmware upgrades, authenticated admin API,
+  browser interface, persistence, and DeviceSim.
+- **OpenInform NetBox Plugin:** Python/Django support for NetBox 4.7+, with
+  multiple controller configurations, health checks, read-only inventory
+  snapshots, manual synchronization, and links to existing NetBox devices.
+
+The controller's separate C# NetBox integration is the optional automatic
+NetBox writer. The plugin does not provision devices or autonomously rewrite
+NetBox inventory.
+
+## Compatibility and safety boundaries
+
+Configuration is generated only for a model with a captured profile. At
+v0.1.0 the catalog contains USW-Aggregation, USW-Pro-Max-24, U7-Pro-XG and
+U7-Pro-XG-B, USM25G8P, and USM25G8. Other switches and access points may be
+adopted, but OpenInform skips their configuration push when no profile
+exists. A simulator run does not establish physical-device compatibility.
 
 The controller focuses on switches and access points. Routing, gateways,
 NAT, firewalls, VPNs, and the Protect, Talk, and Access product families are
 outside its scope.
 
-This repository is the parent integration project. It records compatible
-versions of the OpenInform components as git submodules and holds their
-shared project documentation. Component implementation lives in the
-submodules, not in this repository.
+Use a spare device on an isolated network with a known-good controller and a
+documented factory-reset path. Do not expose device-facing listeners or the
+admin API directly to the internet. Read the
+[controller security guidance](https://github.com/open-inform/openinform#admin-and-device-http-surfaces)
+and [device-support workflow](https://github.com/open-inform/openinform/blob/main/docs/device-support.md).
 
-## Components
+## Start evaluating
 
-| Submodule | Purpose | Status |
-|---|---|---|
-| [`openinform/`](openinform/) | C#/.NET controller: device protocol, adoption, configuration, admin API, web interface, persistence, and tests | Functional implementation |
-| [`openinform-netbox/`](openinform-netbox/) | Python/Django plugin for read-only OpenInform inventory, manual synchronization, and NetBox device links | Initial NetBox 4.7+ implementation |
+The [quick start](docs/quick-start.md) uses the published packages, verifies
+their SHA-256 checksums, and offers both DeviceSim and disposable NetBox
+paths. The controller packages are self-contained for Linux x64 and ARM64;
+the target host does not need a separate .NET runtime.
 
-## Getting started
-
-Clone the parent repository and initialize its submodules:
+For a source build, clone this repository with its submodules:
 
 ```sh
 git clone --recurse-submodules https://github.com/open-inform/openinform-project.git
 cd openinform-project
 ```
 
-For an existing clone, initialize the submodules with:
+For an existing clone, run `git submodule update --init --recursive`.
+
+The controller requires .NET SDK 10.0.115 or a later patch in the 10.0.1xx
+band. Build and test it from `openinform/`:
 
 ```sh
-git submodule update --init --recursive
-```
-
-The OpenInform controller requires the .NET 10 SDK. Build and test it from
-its submodule:
-
-```sh
-cd openinform
 dotnet test OpenInform.sln
 ```
 
-See [`openinform/README.md`](openinform/README.md) for controller setup and
-[`openinform/docs/device-support.md`](openinform/docs/device-support.md) for
-the complete new-device workflow. The plugin requires Python 3.12 or later
-and NetBox 4.7 or later. Its isolated unit tests run without NetBox:
+The plugin requires Python 3.12 or later and NetBox 4.7 or later. Its
+isolated tests run without NetBox:
 
 ```sh
 cd openinform-netbox
@@ -56,18 +92,27 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s tests -t . -v
 ```
 
-See [`openinform-netbox/docs/development.md`](openinform-netbox/docs/development.md)
-for package, lint, and disposable NetBox-hosted tests.
+See the [controller documentation](https://github.com/open-inform/openinform)
+and [plugin development guide](https://github.com/open-inform/openinform-netbox/blob/main/docs/development.md)
+for component-specific instructions.
 
-## Working on the project
+## Contribute
 
-Make implementation changes in the appropriate submodule. After committing
-them there, update the parent's submodule entry so the parent records the
-intended component version. Changes to the parent repository alone do not
-change a submodule's contents.
+Useful first contributions are installation reports, exact
+model-and-firmware results, documentation corrections, tests, and DeviceSim
+improvements. Do not post credentials, device authkeys, wireless passphrases,
+customer information, private addresses, or raw captures.
 
-See [`AGENTS.md`](AGENTS.md) for repository ownership, testing, and
-documentation conventions. Project policies are in [CONTRIBUTING.md](CONTRIBUTING.md),
+- [Open an installation report](https://github.com/open-inform/openinform-project/issues/new?template=installation-report.yml)
+- [Read the contribution guide](CONTRIBUTING.md)
+- [Review proposed first issues](docs/launch/contribution-issues.md)
+- [Report a security issue privately](SECURITY.md)
+
+This parent repository records compatible component versions as git
+submodules. Implementation changes belong in the component that owns them;
+update the parent only after the intended component commit exists.
+
+Project policies are in [CONTRIBUTING.md](CONTRIBUTING.md),
 [GOVERNANCE.md](GOVERNANCE.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and
 [SECURITY.md](SECURITY.md).
 
