@@ -41,6 +41,20 @@ hardware, use a spare device on an isolated network with a known-good
 controller and a documented recovery path. Routing, gateways, NAT, firewalls,
 VPNs, and Protect, Talk, and Access are outside scope.
 
+## Add support for a new device
+
+Start with the [device onboarding cookbook](https://github.com/open-inform/openinform/blob/main/docs/device-onboarding-cookbook.md).
+It covers pre-adoption captures, existing-key migration, verified local
+firmware, and hardware acceptance checks. The worked U5G Max Outdoor example
+includes a cached-firmware upgrade that OpenInform completed over the
+management IPv4 network after UniFi reported download failures.
+
+Configuration profiles require a separate evidence and golden-test process in
+the [model support guide](https://github.com/open-inform/openinform/blob/main/docs/device-support.md).
+Successful adoption alone does not make an unknown model safe to provision.
+Each public repository includes an `AGENTS.md` with its build, test, security,
+and ownership guidance for coding agents.
+
 ## Evaluate and contribute
 
 Start with the [evaluation quick start](https://github.com/open-inform/openinform-project/blob/master/docs/quick-start.md).

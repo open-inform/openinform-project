@@ -12,6 +12,7 @@ a claim of feature parity with the official UniFi controller. Evaluate your
 exact model and firmware on spare hardware before considering any production use.
 
 [Evaluation quick start](docs/quick-start.md) |
+[Device onboarding cookbook](https://github.com/open-inform/openinform/blob/main/docs/device-onboarding-cookbook.md) |
 [Coordinated v0.1.1 release](https://github.com/open-inform/openinform-project/releases/tag/v0.1.1) |
 [Controller source](https://github.com/open-inform/openinform) |
 [NetBox plugin](https://github.com/open-inform/openinform-netbox) |
@@ -102,6 +103,10 @@ Useful first contributions are installation reports, exact
 model-and-firmware results, documentation corrections, tests, and DeviceSim
 improvements. Do not post credentials, device authkeys, wireless passphrases,
 customer information, private addresses, or raw captures.
+
+New-device work starts with the [device onboarding cookbook](https://github.com/open-inform/openinform/blob/main/docs/device-onboarding-cookbook.md).
+Each repository also has an `AGENTS.md` with its implementation ownership,
+required checks, and security boundaries for coding agents.
 
 - [Open an installation report](https://github.com/open-inform/openinform-project/issues/new?template=installation-report.yml)
 - [Read the contribution guide](CONTRIBUTING.md)
