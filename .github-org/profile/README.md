@@ -1,10 +1,19 @@
 # OpenInform
 
-**Independent, self-hosted switch and wireless control, with optional NetBox inventory.**
+**Sovereign control for organizations that rely on Ubiquiti hardware.**
 
-OpenInform implements the device-facing UniFi protocol so compatible Ubiquiti
-switches and access points can be discovered, adopted, configured, monitored,
-and upgraded without relying on a separate vendor controller.
+OpenInform is an independent, open-source, self-hosted controller for supported
+switches and access points. It centralizes discovery, adoption, configuration, monitoring,
+and firmware lifecycle management so network teams can operate their
+infrastructure without depending on a separate vendor controller.
+
+Firmware upgrades use controller-hosted images, checksum metadata,
+one-device-at-a-time execution per site, and explicit progress and failure
+states. SSH administration uses named users, MFA, unique per-device keys,
+host-key verification, and auditable sessions, with model-specific hardening
+gates before enforcement. These controls support staged rollouts, recovery,
+and reduced risk of unauthorized root and SSH access; they are not a guarantee
+against every firmware failure or unknown backdoor.
 
 [Evaluate v0.1.1](https://github.com/open-inform/openinform-project/blob/master/docs/quick-start.md) |
 [Watch the demo](https://github.com/open-inform/openinform-project/blob/master/docs/assets/openinform-demo.mp4) |
