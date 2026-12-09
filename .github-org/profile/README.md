@@ -2,8 +2,8 @@
 
 **Sovereign control for organizations that rely on Ubiquiti hardware.**
 
-OpenInform is an independent, self-hosted controller for supported switches and
-access points. It centralizes discovery, adoption, configuration, monitoring,
+OpenInform is an independent, open-source, self-hosted controller for supported
+switches and access points. It centralizes discovery, adoption, configuration, monitoring,
 and firmware lifecycle management so network teams can operate their
 infrastructure without depending on a separate vendor controller.
 
