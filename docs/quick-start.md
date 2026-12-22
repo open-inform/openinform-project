@@ -19,10 +19,15 @@ controller available for recovery.
 | NetBox plugin | Controller health, read-only inventory snapshots, manual synchronization, and links to existing NetBox devices | Device provisioning or automatic NetBox writes by the plugin |
 
 A captured model profile is required before OpenInform generates a model's
-configuration. At the 0.1.0 release, the profile catalog contains
+configuration. The published `0.1.1` package evaluated in this guide contains
 USW-Aggregation, USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and
-USM25G8. These entries come from the controller's model-profile catalog and
-referenced fixtures. Other switches and access points may be adopted, but
+USM25G8. A current `main` build recorded by this repository's `master` branch
+expands the catalog to 23 inform identifiers across 15 models, adding USW Pro
+Max 16, USW Pro Max 48, USW Pro Aggregation, USW Enterprise 24 PoE, `USWED36`,
+`ECSAGG`/`USWF066`, `USXG24`, and U7 Pro, plus simulation-only U5G uplink
+provisioning. See the
+[controller supported-models table](https://github.com/open-inform/openinform/blob/main/README.md#supported-models)
+for evidence levels. Other switches and access points may be adopted, but
 OpenInform skips their configuration push when no captured profile exists.
 
 Read the [controller security guidance](https://github.com/open-inform/openinform#admin-and-device-http-surfaces),

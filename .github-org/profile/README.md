@@ -36,14 +36,21 @@ The plugin does not provision devices or autonomously rewrite NetBox
 inventory. The controller's separate C# integration is the optional automatic
 NetBox writer.
 
-## Initial-release boundaries
+## Initial-release and current boundaries
 
-The 0.1.1 coordinated release combines controller 0.1.0 with NetBox Plugin
-0.1.1 for technical evaluation. Configuration is generated only
-for models with captured profiles. The initial catalog contains
-USW-Aggregation, USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and
-USM25G8. Other switches and access points may be adopted, but unknown models
-do not receive a guessed configuration.
+The tagged 0.1.1 coordinated release combines controller 0.1.0 with NetBox
+Plugin 0.1.1 for technical evaluation. Controller development on `main`
+also adds key-preserving migration to and from a co-located UniFi controller.
+Configuration is generated only for models with captured profiles. The current
+`master` branch records that controller `main` build, expanding the initial
+six-model catalog to 23 inform identifiers across 15 models: USW-Aggregation,
+USW Pro Max 16/24/48, USW Pro Aggregation, USW Enterprise 24 PoE, `USWED36`,
+ECS aggregation (`ECSAGG`, `USWF066`), `USXG24`, U7 Pro (`U7PRO`, `U7-Pro`),
+U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8, plus simulation-only U5G Max
+Outdoor uplink profiles. Other switches and access points may be adopted, but
+unknown models do not receive a guessed configuration. See the
+[controller supported-models table](https://github.com/open-inform/openinform/blob/main/README.md#supported-models)
+for which models are hardware-verified versus capture-tested or simulated.
 
 The demo uses synthetic DeviceSim data, not physical hardware. For real
 hardware, use a spare device on an isolated network with a known-good

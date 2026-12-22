@@ -13,12 +13,19 @@ firmware you need on spare hardware.
 
 ## Which devices are supported?
 
-At 0.1.1 the captured-profile catalog contains USW-Aggregation,
-USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8. Other
-switches and access points may be adopted, but OpenInform skips configuration
-provisioning when no profile exists. A captured profile is not a guarantee for
-every firmware version or hardware revision. The controller repository's model
-catalog and fixture references are the implementation source of truth.
+The published 0.1.1 package's captured-profile catalog contains USW-Aggregation,
+USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8. Controller
+`main` (pinned by this repository's `master` branch) expands the catalog to 23
+inform identifiers across 15 models: it adds USW Pro Max 16, USW Pro Max 48,
+USW Pro Aggregation, USW Enterprise 24 PoE, `USWED36`, `ECSAGG`/`USWF066`,
+`USXG24`, and U7 Pro (`U7PRO`, `U7-Pro`), plus simulation-only U5G Max Outdoor
+uplink profiles. USW Pro Max 16 and U7 Pro have additional hardware migration
+evidence; several other entries are capture-tested only. Other switches and
+access points may be adopted, but OpenInform skips configuration provisioning
+when no profile exists. A captured profile is not a guarantee for every
+firmware version or hardware revision. See the
+[controller supported-models table](https://github.com/open-inform/openinform/blob/main/README.md#supported-models)
+and the model catalog and fixture references for the source of truth.
 
 ## Does the demo prove that physical hardware works?
 

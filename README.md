@@ -6,10 +6,13 @@ OpenInform implements the device-facing UniFi protocol so compatible Ubiquiti
 switches and access points can be discovered, adopted, configured, monitored,
 and upgraded without relying on a separate vendor controller.
 
-**Version 0.1.1 is a coordinated patch release.** It combines controller
-0.1.0 with NetBox Plugin 0.1.1. This remains an initial technical release, not
-a claim of feature parity with the official UniFi controller. Evaluate your
-exact model and firmware on spare hardware before considering any production use.
+**Version 0.1.1 was a coordinated patch release** combining controller
+0.1.0 with NetBox Plugin 0.1.1. The `master` branch of this repository now
+records a newer controller `main` commit with substantially expanded switch
+and access-point support; a new tagged release has not been cut yet. OpenInform
+remains an initial technical release, not a claim of feature parity with the
+official UniFi controller. Evaluate your exact model and firmware on spare
+hardware before considering any production use.
 
 [Evaluation quick start](docs/quick-start.md) |
 [Device onboarding cookbook](https://github.com/open-inform/openinform/blob/main/docs/device-onboarding-cookbook.md) |
@@ -44,15 +47,44 @@ NetBox inventory.
 
 ## Compatibility and safety boundaries
 
-Configuration is generated only for a model with a captured profile. At
-v0.1.0 the catalog contains USW-Aggregation, USW-Pro-Max-24, U7-Pro-XG and
-U7-Pro-XG-B, USM25G8P, and USM25G8. Other switches and access points may be
-adopted, but OpenInform skips their configuration push when no profile
-exists. A simulator run does not establish physical-device compatibility.
+Configuration is generated only for a model with a captured profile. The
+`master` branch pins a controller `main` commit whose profile catalog covers
+23 inform identifiers across 15 distinct models:
 
-The controller focuses on switches and access points. Routing, gateways,
-NAT, firewalls, VPNs, and the Protect, Talk, and Access product families are
-outside its scope.
+- **Switches:** USW-Aggregation (`USW-Aggregation`), USW Pro Max 24
+  (`USW-Pro-Max-24`, `USPM24`), USW Pro Max 16 (`USW-Pro-Max-16`, `USPM16`),
+  USW Pro Max 48 (`USW-Pro-Max-48`, `USPM48`), USW Pro Aggregation
+  (`USW-Pro-Aggregation`, `USAGGPRO`), USW Enterprise 24 PoE
+  (`USW-Enterprise-24-PoE`, `US624P`), the `USWED36` board profile, ECS
+  aggregation (`ECSAGG`, `USWF066`), the `USXG24` board profile, and USW Flex
+  2.5G 8 (`USM25G8` non-PoE and `USM25G8P` PoE).
+- **Access points:** U7-Pro-XG and U7-Pro-XG-B (`U7-Pro-XG`, `U7-Pro-XG-B`)
+  and U7 Pro (`U7PRO`, `U7-Pro`, using a per-device migration profile that
+  preserves radios, SSIDs, and mesh settings).
+- **Simulation only:** U5G Max Outdoor (`U5G-Max-Outdoor`, `U5GMAXO`) mobile
+  uplink provisioning with per-box authenticated lease and rollback events;
+  live modem passthrough is not yet validated.
+
+Hardware-verified switch migration covers USW-Pro-Max-16. U7 Pro forward
+adoption, configuration acknowledgement, key preservation, and independent
+rollback recovery have also been verified on hardware. Several other switch
+profiles are currently validated by captured goldens rather than hardware
+apply tests. The full evidence-level matrix is in the
+[controller README](https://github.com/open-inform/openinform#supported-models).
+Other switches and access points may be adopted, but OpenInform skips their
+configuration push when no profile exists. A simulator run does not establish
+physical-device compatibility.
+
+The combined controller on `master` also adds key-preserving moves in both
+directions to a co-located UniFi controller (`POST /api/devices/{mac}/migrate`),
+including UniFi `cancel-migrate` cleanup on return, and expanded per-port
+intent (VLAN lists, PoE, mirror destination, speed/duplex, STP, LLDP-MED, port
+security, and per-device etherlight colors). The published `v0.1.1` packages
+predate these additions.
+
+The controller focuses on switches and access points, with simulated U5G
+uplink management. Routing, gateways, NAT, firewalls, VPNs, and the Protect,
+Talk, and Access product families are outside its scope.
 
 Use a spare device on an isolated network with a known-good controller and a
 documented factory-reset path. Do not expose device-facing listeners or the
