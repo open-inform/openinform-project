@@ -32,11 +32,15 @@ distribution, and SHA-256 checksums are attached to the component releases.
 ## Compatibility is explicit
 
 OpenInform generates a device configuration only when a captured profile
-exists for that model. The initial catalog contains USW-Aggregation,
-USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8. Other
-switches and access points may be adopted, but their configuration push is
-skipped when no captured profile exists. A profile and a simulator run are
-not substitutes for testing the exact physical model and firmware.
+exists for that model. The 0.1.1 release catalog contained USW-Aggregation,
+USW-Pro-Max-24, U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8. Current
+controller `main` (pinned by `master`) expands this to 23 inform identifiers
+across 15 models, adding USW Pro Max 16/48, USW Pro Aggregation, USW Enterprise
+24 PoE, `USWED36`, `ECSAGG`/`USWF066`, `USXG24`, and U7 Pro, with simulation-only
+U5G Max Outdoor uplink profiles. Other switches and access points may be
+adopted, but their configuration push is skipped when no captured profile
+exists. A profile and a simulator run are not substitutes for testing the
+exact physical model and firmware.
 
 For a first hardware evaluation, use a spare device on an isolated network
 with a known recovery path. Keep automatic firmware upgrades disabled and

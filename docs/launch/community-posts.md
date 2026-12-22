@@ -111,8 +111,11 @@ If permission is granted:
 > upgrades, a web interface, and an optional NetBox plugin. Routing,
 > gateways, VPNs, and Protect, Talk, and Access are outside its scope.
 >
-> Configuration profiles currently cover USW-Aggregation, USW-Pro-Max-24,
-> U7-Pro-XG and U7-Pro-XG-B, USM25G8P, and USM25G8. A simulator run is not a
+> Configuration profiles on the current `master` branch cover
+> USW-Aggregation, USW Pro Max 16/24/48, USW Pro Aggregation, USW Enterprise
+> 24 PoE, `USWED36`, `ECSAGG`/`USWF066`, `USXG24`, U7 Pro, U7-Pro-XG, U7-Pro-XG-B,
+> USM25G8P, and USM25G8 (23 inform identifiers across 15 models), plus
+> simulation-only U5G Max Outdoor uplink profiles. A simulator run is not a
 > substitute for testing exact hardware and firmware, and unknown models do
 > not receive a guessed configuration.
 >
